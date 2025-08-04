@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:hello_there_app/src/resources/colors/app_colors.dart';
 import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
-
-import '../app_colors.dart';
-
 
 part 'app_color_scheme.tailor.dart';
 
+/// Defines Color Scheme
+/// For every used theme
 @TailorMixin()
 class AppColorScheme extends ThemeExtension<AppColorScheme>
     with _$AppColorSchemeTailorMixin {
@@ -31,7 +31,8 @@ class AppColorScheme extends ThemeExtension<AppColorScheme>
   @override
   final Color inactiveSecondary;
 
-  /// Surface colors affect surfaces of components, such as cards, sheets, and menus.
+  /// Surface colors affect surfaces of components,
+  /// such as cards, sheets, and menus.
   @override
   final Color surface;
 
@@ -63,7 +64,7 @@ class AppColorScheme extends ThemeExtension<AppColorScheme>
   @override
   final Color unselectedItem;
 
-
+  /// Theme Constructor for different theme types
   const AppColorScheme({
     required this.primary,
     required this.onPrimary,
@@ -80,59 +81,61 @@ class AppColorScheme extends ThemeExtension<AppColorScheme>
     required this.unselectedItem,
   });
 
+  /// Light Theme of App
   factory AppColorScheme.light() => AppColorScheme(
-    primary: AppColors.ultramarineBlue.value,
-    onPrimary: AppColors.white.value,
-    secondary: AppColors.yankeesBlue.value,
-    onSecondary: AppColors.romanSilver.value,
-    inactiveSecondary: AppColors.lavenderWeb.value,
-    surface: AppColors.white.value,
+        primary: AppColors.ultramarineBlue.value,
+        onPrimary: AppColors.white.value,
+        secondary: AppColors.yankeesBlue.value,
+        onSecondary: AppColors.romanSilver.value,
+        inactiveSecondary: AppColors.lavenderWeb.value,
+        surface: AppColors.white.value,
 
-    ///  not used
-    onSurface: AppColors.white.value,
+        ///  not used
+        onSurface: AppColors.white.value,
 
-    background: AppColors.antiFlashWhite.value,
+        background: AppColors.antiFlashWhite.value,
 
-    ///  not used
-    onBackground: AppColors.white.value,
+        ///  not used
+        onBackground: AppColors.white.value,
 
-    error: AppColors.safetyOrange.value,
+        error: AppColors.safetyOrange.value,
 
-    onError: AppColors.safetyOrange.value,
-    unselectedItem: AppColors.magnolia.value,
+        onError: AppColors.safetyOrange.value,
+        unselectedItem: AppColors.magnolia.value,
 
-    ///  not used
-    selectedItem: AppColors.white.value,
-  );
+        ///  not used
+        selectedItem: AppColors.white.value,
+      );
 
+  /// Dark Theme of App
   factory AppColorScheme.dark() => AppColorScheme(
-    primary: AppColors.ultramarineBlue.value,
-    onPrimary: AppColors.yankeesBlue.value,
-    secondary: AppColors.lavenderWeb.value,
-    onSecondary: AppColors.white.value,
-    inactiveSecondary: AppColors.romanSilver.value,
-    surface: AppColors.white.value,
+        primary: AppColors.ultramarineBlue.value,
+        onPrimary: AppColors.yankeesBlue.value,
+        secondary: AppColors.lavenderWeb.value,
+        onSecondary: AppColors.white.value,
+        inactiveSecondary: AppColors.romanSilver.value,
+        surface: AppColors.white.value,
 
-    ///  not used
-    onSurface: AppColors.white.value,
+        ///  not used
+        onSurface: AppColors.white.value,
 
-    background: AppColors.yankeesBlue.value,
+        background: AppColors.yankeesBlue.value,
 
-    ///  not used
-    onBackground: AppColors.white.value,
+        ///  not used
+        onBackground: AppColors.white.value,
 
-    error: AppColors.safetyOrange.value,
-    onError: AppColors.safetyOrange.value,
-    unselectedItem: AppColors.romanSilver.value,
+        error: AppColors.safetyOrange.value,
+        onError: AppColors.safetyOrange.value,
+        unselectedItem: AppColors.romanSilver.value,
 
-    ///  not used
-    selectedItem: AppColors.white.value,
-  );
+        ///  not used
+        selectedItem: AppColors.white.value,
+      );
 
   /// Return color scheme for app from context
   static AppColorScheme of(BuildContext context) =>
       Theme.of(context).extension<AppColorScheme>() ??
-          _throwThemeExceptionFromFunc(context);
+      _throwThemeExceptionFromFunc(context);
 }
 
 Never _throwThemeExceptionFromFunc(BuildContext context) =>

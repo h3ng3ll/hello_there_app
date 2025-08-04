@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'app_text_style.dart';
+import 'package:hello_there_app/src/resources/text/app_text_style.dart';
 
+/// Describe Text Theme
 class AppTextTheme extends ThemeExtension<AppTextTheme> {
   /// Text style 13_140.200
   final TextStyle light14;
@@ -56,6 +57,7 @@ class AppTextTheme extends ThemeExtension<AppTextTheme> {
  /// Text style 32_140_500.
   final TextStyle medium32;
 
+  /// Text style 33_140_500.
   final TextStyle semiBold13;
 
   /// Text style 15_140_600.

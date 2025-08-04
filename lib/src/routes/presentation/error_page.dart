@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+/// Page for describing error to User
 class ErrorPage extends StatelessWidget {
+  /// Message should be displayed to User
   final String message;
 
+  /// Default  ErrorPage
   const ErrorPage({
-    super.key,
     required this.message,
+    super.key,
   });
 
   @override
@@ -17,7 +20,7 @@ class ErrorPage extends StatelessWidget {
           child: Text(
             message,
           ),
-        )
+        ),
       ],
     );
   }

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'text/app_text_theme.dart';
-import 'colors/app_color_scheme/app_color_scheme.dart';
+import 'package:hello_there_app/src/resources/colors/app_color_scheme/app_color_scheme.dart';
+import 'package:hello_there_app/src/resources/text/app_text_theme.dart';
 
-abstract class AppThemeData {
+/// Theme management
+abstract class AppTheme {
   static final _lightColorScheme = AppColorScheme.light();
   static final _darkColorScheme = AppColorScheme.dark();
   static final _textTheme = AppTextTheme.base();
 
+  /// Default Light Theme
   static final light = ThemeData(
     useMaterial3: true,
     scaffoldBackgroundColor: const Color(0xffFDFDFD),
@@ -36,7 +38,8 @@ abstract class AppThemeData {
     extensions: [_textTheme, _lightColorScheme],
   );
 
-  static ThemeData dark = ThemeData(
+  /// Default Dark Theme
+  static final dark = ThemeData(
     useMaterial3: false,
     scaffoldBackgroundColor: const Color(0xff1C1C1C),
     appBarTheme: const AppBarTheme(

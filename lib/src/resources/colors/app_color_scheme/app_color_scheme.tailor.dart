@@ -23,24 +23,6 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
   Color get onError;
   Color get selectedItem;
   Color get unselectedItem;
-  Color get inputBG;
-  Color get formContainer;
-  Color get enabledBorder;
-  Color get icon;
-  Color get header;
-  Color get title;
-  Color get titleSecondary;
-  Color get checkActive;
-  Color get titleWhite;
-  Color get shadow;
-  Color get loadInInactive;
-  Color get loadInActive;
-  Color get subtitle;
-  Color get adaptiveBackground;
-  Color get lavenderWeb;
-  Color get adaptiveInputBG;
-  Color get textAccent;
-  Color get manatee;
 
   @override
   AppColorScheme copyWith({
@@ -57,24 +39,6 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
     Color? onError,
     Color? selectedItem,
     Color? unselectedItem,
-    Color? inputBG,
-    Color? formContainer,
-    Color? enabledBorder,
-    Color? icon,
-    Color? header,
-    Color? title,
-    Color? titleSecondary,
-    Color? checkActive,
-    Color? titleWhite,
-    Color? shadow,
-    Color? loadInInactive,
-    Color? loadInActive,
-    Color? subtitle,
-    Color? adaptiveBackground,
-    Color? lavenderWeb,
-    Color? adaptiveInputBG,
-    Color? textAccent,
-    Color? manatee,
   }) {
     return AppColorScheme(
       primary: primary ?? this.primary,
@@ -90,24 +54,6 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
       onError: onError ?? this.onError,
       selectedItem: selectedItem ?? this.selectedItem,
       unselectedItem: unselectedItem ?? this.unselectedItem,
-      inputBG: inputBG ?? this.inputBG,
-      formContainer: formContainer ?? this.formContainer,
-      enabledBorder: enabledBorder ?? this.enabledBorder,
-      icon: icon ?? this.icon,
-      header: header ?? this.header,
-      title: title ?? this.title,
-      titleSecondary: titleSecondary ?? this.titleSecondary,
-      checkActive: checkActive ?? this.checkActive,
-      titleWhite: titleWhite ?? this.titleWhite,
-      shadow: shadow ?? this.shadow,
-      loadInInactive: loadInInactive ?? this.loadInInactive,
-      loadInActive: loadInActive ?? this.loadInActive,
-      subtitle: subtitle ?? this.subtitle,
-      adaptiveBackground: adaptiveBackground ?? this.adaptiveBackground,
-      lavenderWeb: lavenderWeb ?? this.lavenderWeb,
-      adaptiveInputBG: adaptiveInputBG ?? this.adaptiveInputBG,
-      textAccent: textAccent ?? this.textAccent,
-      manatee: manatee ?? this.manatee,
     );
   }
 
@@ -130,25 +76,6 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
       onError: Color.lerp(onError, other.onError, t)!,
       selectedItem: Color.lerp(selectedItem, other.selectedItem, t)!,
       unselectedItem: Color.lerp(unselectedItem, other.unselectedItem, t)!,
-      inputBG: Color.lerp(inputBG, other.inputBG, t)!,
-      formContainer: Color.lerp(formContainer, other.formContainer, t)!,
-      enabledBorder: Color.lerp(enabledBorder, other.enabledBorder, t)!,
-      icon: Color.lerp(icon, other.icon, t)!,
-      header: Color.lerp(header, other.header, t)!,
-      title: Color.lerp(title, other.title, t)!,
-      titleSecondary: Color.lerp(titleSecondary, other.titleSecondary, t)!,
-      checkActive: Color.lerp(checkActive, other.checkActive, t)!,
-      titleWhite: Color.lerp(titleWhite, other.titleWhite, t)!,
-      shadow: Color.lerp(shadow, other.shadow, t)!,
-      loadInInactive: Color.lerp(loadInInactive, other.loadInInactive, t)!,
-      loadInActive: Color.lerp(loadInActive, other.loadInActive, t)!,
-      subtitle: Color.lerp(subtitle, other.subtitle, t)!,
-      adaptiveBackground:
-          Color.lerp(adaptiveBackground, other.adaptiveBackground, t)!,
-      lavenderWeb: Color.lerp(lavenderWeb, other.lavenderWeb, t)!,
-      adaptiveInputBG: Color.lerp(adaptiveInputBG, other.adaptiveInputBG, t)!,
-      textAccent: Color.lerp(textAccent, other.textAccent, t)!,
-      manatee: Color.lerp(manatee, other.manatee, t)!,
     );
   }
 
@@ -175,41 +102,12 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
             const DeepCollectionEquality()
                 .equals(selectedItem, other.selectedItem) &&
             const DeepCollectionEquality()
-                .equals(unselectedItem, other.unselectedItem) &&
-            const DeepCollectionEquality().equals(inputBG, other.inputBG) &&
-            const DeepCollectionEquality()
-                .equals(formContainer, other.formContainer) &&
-            const DeepCollectionEquality()
-                .equals(enabledBorder, other.enabledBorder) &&
-            const DeepCollectionEquality().equals(icon, other.icon) &&
-            const DeepCollectionEquality().equals(header, other.header) &&
-            const DeepCollectionEquality().equals(title, other.title) &&
-            const DeepCollectionEquality()
-                .equals(titleSecondary, other.titleSecondary) &&
-            const DeepCollectionEquality()
-                .equals(checkActive, other.checkActive) &&
-            const DeepCollectionEquality()
-                .equals(titleWhite, other.titleWhite) &&
-            const DeepCollectionEquality().equals(shadow, other.shadow) &&
-            const DeepCollectionEquality()
-                .equals(loadInInactive, other.loadInInactive) &&
-            const DeepCollectionEquality()
-                .equals(loadInActive, other.loadInActive) &&
-            const DeepCollectionEquality().equals(subtitle, other.subtitle) &&
-            const DeepCollectionEquality()
-                .equals(adaptiveBackground, other.adaptiveBackground) &&
-            const DeepCollectionEquality()
-                .equals(lavenderWeb, other.lavenderWeb) &&
-            const DeepCollectionEquality()
-                .equals(adaptiveInputBG, other.adaptiveInputBG) &&
-            const DeepCollectionEquality()
-                .equals(textAccent, other.textAccent) &&
-            const DeepCollectionEquality().equals(manatee, other.manatee));
+                .equals(unselectedItem, other.unselectedItem));
   }
 
   @override
   int get hashCode {
-    return Object.hashAll([
+    return Object.hash(
       runtimeType.hashCode,
       const DeepCollectionEquality().hash(primary),
       const DeepCollectionEquality().hash(onPrimary),
@@ -224,25 +122,7 @@ mixin _$AppColorSchemeTailorMixin on ThemeExtension<AppColorScheme> {
       const DeepCollectionEquality().hash(onError),
       const DeepCollectionEquality().hash(selectedItem),
       const DeepCollectionEquality().hash(unselectedItem),
-      const DeepCollectionEquality().hash(inputBG),
-      const DeepCollectionEquality().hash(formContainer),
-      const DeepCollectionEquality().hash(enabledBorder),
-      const DeepCollectionEquality().hash(icon),
-      const DeepCollectionEquality().hash(header),
-      const DeepCollectionEquality().hash(title),
-      const DeepCollectionEquality().hash(titleSecondary),
-      const DeepCollectionEquality().hash(checkActive),
-      const DeepCollectionEquality().hash(titleWhite),
-      const DeepCollectionEquality().hash(shadow),
-      const DeepCollectionEquality().hash(loadInInactive),
-      const DeepCollectionEquality().hash(loadInActive),
-      const DeepCollectionEquality().hash(subtitle),
-      const DeepCollectionEquality().hash(adaptiveBackground),
-      const DeepCollectionEquality().hash(lavenderWeb),
-      const DeepCollectionEquality().hash(adaptiveInputBG),
-      const DeepCollectionEquality().hash(textAccent),
-      const DeepCollectionEquality().hash(manatee),
-    ]);
+    );
   }
 }
 
@@ -290,34 +170,4 @@ extension AppColorSchemeBuildContextProps on BuildContext {
 
   /// Color for show unselected items.
   Color get unselectedItem => appColorScheme.unselectedItem;
-
-  /// FormField background color.
-  Color get inputBG => appColorScheme.inputBG;
-  Color get formContainer => appColorScheme.formContainer;
-  Color get enabledBorder => appColorScheme.enabledBorder;
-  Color get icon => appColorScheme.icon;
-  Color get header => appColorScheme.header;
-  Color get title => appColorScheme.title;
-  Color get titleSecondary => appColorScheme.titleSecondary;
-
-  /// CheckBox
-  Color get checkActive => appColorScheme.checkActive;
-
-  /// CheckBox
-  Color get titleWhite => appColorScheme.titleWhite;
-
-  /// CheckBox
-  Color get shadow => appColorScheme.shadow;
-
-  /// CheckBox
-  Color get loadInInactive => appColorScheme.loadInInactive;
-
-  /// Circular Progress Indicator
-  Color get loadInActive => appColorScheme.loadInActive;
-  Color get subtitle => appColorScheme.subtitle;
-  Color get adaptiveBackground => appColorScheme.adaptiveBackground;
-  Color get lavenderWeb => appColorScheme.lavenderWeb;
-  Color get adaptiveInputBG => appColorScheme.adaptiveInputBG;
-  Color get textAccent => appColorScheme.textAccent;
-  Color get manatee => appColorScheme.manatee;
 }
