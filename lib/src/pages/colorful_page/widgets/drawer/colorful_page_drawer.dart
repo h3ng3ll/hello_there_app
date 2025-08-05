@@ -34,56 +34,63 @@ class ColorfulPageDrawer extends StatelessWidget {
     final themeBloc = context.watch<ThemeBloc>().state;
     final colorfulPageBloc = context.watch<ColorfulPageBloc>().state;
 
-    return Drawer(
-      backgroundColor: colorScheme.primary,
-      child: Column(
-        spacing: 20.0,
-        children: [
-          Text(
-            lo.settings,
-            style: textTheme.medium24.copyWith(
-              color: colorScheme.secondary,
+    return SafeArea(
+      child: Drawer(
+        backgroundColor: colorScheme.primary,
+        child: Column(
+          children: [
+            const SizedBox(
+              height: 40.0,
             ),
-          ),
-          Column(
-            children: [
-              ListTile(
-                leading: const Icon(
-                  Icons.light_mode,
-                ),
-                title: Text(
-                  lo.isLightTheme,
-                  style: textTheme.regular14.copyWith(
-                    color: colorScheme.secondary,
-                  ),
-                ),
-                trailing: Switch(
-                  value: themeBloc.isLightTheme,
-                  onChanged: (_) => _toggleTheme(
-                    context,
-                  ),
-                ),
+            Text(
+              lo.settings,
+              style: textTheme.medium24.copyWith(
+                color: colorScheme.secondary,
               ),
-              ListTile(
-                leading: const Icon(
-                  Icons.add_chart_rounded,
-                ),
-                title: Text(
-                  lo.isEnabledColorTransition,
-                  style: textTheme.regular14.copyWith(
-                    color: colorScheme.secondary,
+            ),
+            const SizedBox(
+              height: 10.0,
+            ),
+            Column(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.light_mode,
+                  ),
+                  title: Text(
+                    lo.isLightTheme,
+                    style: textTheme.regular14.copyWith(
+                      color: colorScheme.secondary,
+                    ),
+                  ),
+                  trailing: Switch(
+                    value: themeBloc.isLightTheme,
+                    onChanged: (_) => _toggleTheme(
+                      context,
+                    ),
                   ),
                 ),
-                trailing: Switch(
-                  value: colorfulPageBloc.autoTransition,
-                  onChanged: (_) => _toggleColorTransition(
-                    context,
+                ListTile(
+                  leading: const Icon(
+                    Icons.add_chart_rounded,
+                  ),
+                  title: Text(
+                    lo.isEnabledColorTransition,
+                    style: textTheme.regular14.copyWith(
+                      color: colorScheme.secondary,
+                    ),
+                  ),
+                  trailing: Switch(
+                    value: colorfulPageBloc.autoTransition,
+                    onChanged: (_) => _toggleColorTransition(
+                      context,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
