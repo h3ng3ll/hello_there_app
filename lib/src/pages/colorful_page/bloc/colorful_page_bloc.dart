@@ -1,9 +1,10 @@
-import 'dart:math';
 import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hello_there_app/src/pages/colorful_page/bloc/e_color_mode.dart';
 import 'package:hello_there_app/src/pages/colorful_page/colorful_page.dart';
+import 'package:hello_there_app/src/utils/extensions/color_ext.dart';
 
 part 'colorful_page_event.dart';
 
@@ -13,44 +14,48 @@ part 'colorful_page_bloc.freezed.dart';
 
 /// Business Logic for [ColorfulPage]
 class ColorfulPageBloc extends Bloc<ColorfulPageEvent, ColorfulPageState> {
-  /// Constructor accept [primaryColor] for defining default color
+  /// Constructor accept [primaryColors] for defining default color
   ColorfulPageBloc({
-    required Color primaryColor,
+    required List<Color> primaryColors,
   }) : super(
           ColorfulPageState(
-            color: primaryColor,
+            colors: primaryColors,
           ),
         ) {
     on<_ChangeColor>(_changeColor);
+    on<_ChangeMode>(_changeMode);
   }
 
   void _changeColor(
     _ChangeColor event,
     Emitter<ColorfulPageState> emit,
   ) {
-    final Color color = Color.from(
-      alpha: 1.0,
-      red: _randomByte(),
-      green: _randomByte(),
-      blue: _randomByte(),
-    );
+    final colors = state.colors
+        .map(
+          (e) => e.random,
+    )
+        .toList();
 
     emit(
       state.copyWith(
-        color: color,
+        colors: colors,
       ),
     );
   }
 
-  /// return value from 0.0 to 1.0
-  double _randomByte({
-    int max = 255,
-  }) {
-    final Random r = Random();
-    final rValue = r.nextInt(
-      max,
-    );
 
-    return rValue / max;
+
+
+  void _changeMode(
+    _ChangeMode event,
+    Emitter<ColorfulPageState> emit,
+  ) {
+    final EColorMode mode = event.mode;
+
+    emit(
+      state.copyWith(
+        mode: mode,
+      ),
+    );
   }
 }

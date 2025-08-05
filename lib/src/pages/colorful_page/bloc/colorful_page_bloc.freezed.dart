@@ -52,12 +52,15 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_ChangeColor value)? changeColor,
+    TResult Function(_ChangeMode value)? changeMode,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor() when changeColor != null:
         return changeColor(_that);
+      case _ChangeMode() when changeMode != null:
+        return changeMode(_that);
       case _:
         return orElse();
     }
@@ -79,11 +82,14 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_ChangeColor value) changeColor,
+    required TResult Function(_ChangeMode value) changeMode,
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor():
         return changeColor(_that);
+      case _ChangeMode():
+        return changeMode(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -104,11 +110,14 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_ChangeColor value)? changeColor,
+    TResult? Function(_ChangeMode value)? changeMode,
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor() when changeColor != null:
         return changeColor(_that);
+      case _ChangeMode() when changeMode != null:
+        return changeMode(_that);
       case _:
         return null;
     }
@@ -129,12 +138,15 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? changeColor,
+    TResult Function(EColorMode mode)? changeMode,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor() when changeColor != null:
         return changeColor();
+      case _ChangeMode() when changeMode != null:
+        return changeMode(_that.mode);
       case _:
         return orElse();
     }
@@ -156,11 +168,14 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() changeColor,
+    required TResult Function(EColorMode mode) changeMode,
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor():
         return changeColor();
+      case _ChangeMode():
+        return changeMode(_that.mode);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -181,11 +196,14 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? changeColor,
+    TResult? Function(EColorMode mode)? changeMode,
   }) {
     final _that = this;
     switch (_that) {
       case _ChangeColor() when changeColor != null:
         return changeColor();
+      case _ChangeMode() when changeMode != null:
+        return changeMode(_that.mode);
       case _:
         return null;
     }
@@ -213,8 +231,74 @@ class _ChangeColor implements ColorfulPageEvent {
 }
 
 /// @nodoc
+
+class _ChangeMode implements ColorfulPageEvent {
+  const _ChangeMode({required this.mode});
+
+  final EColorMode mode;
+
+  /// Create a copy of ColorfulPageEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ChangeModeCopyWith<_ChangeMode> get copyWith =>
+      __$ChangeModeCopyWithImpl<_ChangeMode>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _ChangeMode &&
+            (identical(other.mode, mode) || other.mode == mode));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, mode);
+
+  @override
+  String toString() {
+    return 'ColorfulPageEvent.changeMode(mode: $mode)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$ChangeModeCopyWith<$Res>
+    implements $ColorfulPageEventCopyWith<$Res> {
+  factory _$ChangeModeCopyWith(
+          _ChangeMode value, $Res Function(_ChangeMode) _then) =
+      __$ChangeModeCopyWithImpl;
+  @useResult
+  $Res call({EColorMode mode});
+}
+
+/// @nodoc
+class __$ChangeModeCopyWithImpl<$Res> implements _$ChangeModeCopyWith<$Res> {
+  __$ChangeModeCopyWithImpl(this._self, this._then);
+
+  final _ChangeMode _self;
+  final $Res Function(_ChangeMode) _then;
+
+  /// Create a copy of ColorfulPageEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? mode = null,
+  }) {
+    return _then(_ChangeMode(
+      mode: null == mode
+          ? _self.mode
+          : mode // ignore: cast_nullable_to_non_nullable
+              as EColorMode,
+    ));
+  }
+}
+
+/// @nodoc
 mixin _$ColorfulPageState {
-  Color get color;
+// ignore: avoid_unused_parameters
+  List<Color> get colors; // ignore: avoid_unused_parameters
+  EColorMode get mode; // ignore: avoid_unused_parameters
+  bool get autoTransition;
 
   /// Create a copy of ColorfulPageState
   /// with the given fields replaced by the non-null parameter values.
@@ -229,15 +313,19 @@ mixin _$ColorfulPageState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ColorfulPageState &&
-            (identical(other.color, color) || other.color == color));
+            const DeepCollectionEquality().equals(other.colors, colors) &&
+            (identical(other.mode, mode) || other.mode == mode) &&
+            (identical(other.autoTransition, autoTransition) ||
+                other.autoTransition == autoTransition));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, color);
+  int get hashCode => Object.hash(runtimeType,
+      const DeepCollectionEquality().hash(colors), mode, autoTransition);
 
   @override
   String toString() {
-    return 'ColorfulPageState(color: $color)';
+    return 'ColorfulPageState(colors: $colors, mode: $mode, autoTransition: $autoTransition)';
   }
 }
 
@@ -247,7 +335,7 @@ abstract mixin class $ColorfulPageStateCopyWith<$Res> {
           ColorfulPageState value, $Res Function(ColorfulPageState) _then) =
       _$ColorfulPageStateCopyWithImpl;
   @useResult
-  $Res call({Color color});
+  $Res call({List<Color> colors, EColorMode mode, bool autoTransition});
 }
 
 /// @nodoc
@@ -263,13 +351,23 @@ class _$ColorfulPageStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? color = null,
+    Object? colors = null,
+    Object? mode = null,
+    Object? autoTransition = null,
   }) {
     return _then(_self.copyWith(
-      color: null == color
-          ? _self.color
-          : color // ignore: cast_nullable_to_non_nullable
-              as Color,
+      colors: null == colors
+          ? _self.colors
+          : colors // ignore: cast_nullable_to_non_nullable
+              as List<Color>,
+      mode: null == mode
+          ? _self.mode
+          : mode // ignore: cast_nullable_to_non_nullable
+              as EColorMode,
+      autoTransition: null == autoTransition
+          ? _self.autoTransition
+          : autoTransition // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -323,8 +421,6 @@ extension ColorfulPageStatePatterns on ColorfulPageState {
     switch (_that) {
       case _ColorfulPageState():
         return $default(_that);
-      case _:
-        throw StateError('Unexpected subclass');
     }
   }
 
@@ -367,13 +463,14 @@ extension ColorfulPageStatePatterns on ColorfulPageState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Color color)? $default, {
+    TResult Function(List<Color> colors, EColorMode mode, bool autoTransition)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _ColorfulPageState() when $default != null:
-        return $default(_that.color);
+        return $default(_that.colors, _that.mode, _that.autoTransition);
       case _:
         return orElse();
     }
@@ -394,14 +491,13 @@ extension ColorfulPageStatePatterns on ColorfulPageState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Color color) $default,
+    TResult Function(List<Color> colors, EColorMode mode, bool autoTransition)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ColorfulPageState():
-        return $default(_that.color);
-      case _:
-        throw StateError('Unexpected subclass');
+        return $default(_that.colors, _that.mode, _that.autoTransition);
     }
   }
 
@@ -419,12 +515,13 @@ extension ColorfulPageStatePatterns on ColorfulPageState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Color color)? $default,
+    TResult? Function(List<Color> colors, EColorMode mode, bool autoTransition)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ColorfulPageState() when $default != null:
-        return $default(_that.color);
+        return $default(_that.colors, _that.mode, _that.autoTransition);
       case _:
         return null;
     }
@@ -434,10 +531,30 @@ extension ColorfulPageStatePatterns on ColorfulPageState {
 /// @nodoc
 
 class _ColorfulPageState implements ColorfulPageState {
-  const _ColorfulPageState({required this.color});
+  const _ColorfulPageState(
+      {required final List<Color> colors,
+      this.mode = EColorMode.animatedGradient,
+      this.autoTransition = false})
+      : _colors = colors;
 
+// ignore: avoid_unused_parameters
+  final List<Color> _colors;
+// ignore: avoid_unused_parameters
   @override
-  final Color color;
+  List<Color> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
+// ignore: avoid_unused_parameters
+  @override
+  @JsonKey()
+  final EColorMode mode;
+// ignore: avoid_unused_parameters
+  @override
+  @JsonKey()
+  final bool autoTransition;
 
   /// Create a copy of ColorfulPageState
   /// with the given fields replaced by the non-null parameter values.
@@ -452,15 +569,19 @@ class _ColorfulPageState implements ColorfulPageState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _ColorfulPageState &&
-            (identical(other.color, color) || other.color == color));
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
+            (identical(other.mode, mode) || other.mode == mode) &&
+            (identical(other.autoTransition, autoTransition) ||
+                other.autoTransition == autoTransition));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, color);
+  int get hashCode => Object.hash(runtimeType,
+      const DeepCollectionEquality().hash(_colors), mode, autoTransition);
 
   @override
   String toString() {
-    return 'ColorfulPageState(color: $color)';
+    return 'ColorfulPageState(colors: $colors, mode: $mode, autoTransition: $autoTransition)';
   }
 }
 
@@ -472,7 +593,7 @@ abstract mixin class _$ColorfulPageStateCopyWith<$Res>
       __$ColorfulPageStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Color color});
+  $Res call({List<Color> colors, EColorMode mode, bool autoTransition});
 }
 
 /// @nodoc
@@ -488,13 +609,23 @@ class __$ColorfulPageStateCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? color = null,
+    Object? colors = null,
+    Object? mode = null,
+    Object? autoTransition = null,
   }) {
     return _then(_ColorfulPageState(
-      color: null == color
-          ? _self.color
-          : color // ignore: cast_nullable_to_non_nullable
-              as Color,
+      colors: null == colors
+          ? _self._colors
+          : colors // ignore: cast_nullable_to_non_nullable
+              as List<Color>,
+      mode: null == mode
+          ? _self.mode
+          : mode // ignore: cast_nullable_to_non_nullable
+              as EColorMode,
+      autoTransition: null == autoTransition
+          ? _self.autoTransition
+          : autoTransition // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }

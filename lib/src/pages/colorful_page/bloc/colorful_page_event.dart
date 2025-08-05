@@ -5,4 +5,10 @@ part of 'colorful_page_bloc.dart';
 class ColorfulPageEvent with _$ColorfulPageEvent {
   /// change random color for [ColorfulPageState]
   const factory ColorfulPageEvent.changeColor() = _ChangeColor;
+
+  /// The mode for showing color
+  const factory ColorfulPageEvent.changeMode({
+    // ignore: avoid_unused_parameters
+    required EColorMode mode,
+  }) = _ChangeMode;
 }
