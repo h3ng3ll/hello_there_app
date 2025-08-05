@@ -147,7 +147,8 @@ extension AppColorSchemeBuildContextProps on BuildContext {
   /// The color of inactive icon (in buttons/switchers... etc)
   Color get inactiveSecondary => appColorScheme.inactiveSecondary;
 
-  /// Surface colors affect surfaces of components, such as cards, sheets, and menus.
+  /// Surface colors affect surfaces of components,
+  /// such as cards, sheets, and menus.
   Color get surface => appColorScheme.surface;
 
   /// The color of the elements that appears on top of a [surface].
