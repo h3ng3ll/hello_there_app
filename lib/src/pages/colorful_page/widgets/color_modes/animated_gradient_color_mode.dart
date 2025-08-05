@@ -140,6 +140,23 @@ class _AnimatedGradientColorModeState extends State<AnimatedGradientColorMode>
   }
 
   @override
+  void didUpdateWidget(covariant AnimatedGradientColorMode oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.autoTransition != widget.autoTransition) {
+      if (widget.autoTransition) {
+        _controller.addListener(
+          _controllerListener,
+        );
+      } else {
+        _controller.removeListener(
+          _controllerListener,
+        );
+      }
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();

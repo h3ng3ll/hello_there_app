@@ -83,7 +83,7 @@ class AppColorScheme extends ThemeExtension<AppColorScheme>
 
   /// Light Theme of App
   factory AppColorScheme.light() => AppColorScheme(
-        primary: AppColors.ultramarineBlue.value,
+        primary: AppColors.antiFlashWhite.value,
         onPrimary: AppColors.white.value,
         secondary: AppColors.yankeesBlue.value,
         onSecondary: AppColors.romanSilver.value,

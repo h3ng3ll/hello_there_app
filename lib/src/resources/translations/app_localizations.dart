@@ -98,6 +98,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hello There'**
   String get hello_there;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @isLightTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Light Theme'**
+  String get isLightTheme;
+
+  /// No description provided for @isEnabledColorTransition.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Enabled Color Transition \n( for animatedGradient only)'**
+  String get isEnabledColorTransition;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

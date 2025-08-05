@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:hello_there_app/src/bloc/core/theme_bloc/theme_bloc.dart';
 import 'package:hello_there_app/src/resources/app_locale.dart';
 import 'package:hello_there_app/src/resources/app_theme.dart';
 import 'package:hello_there_app/src/resources/translations/app_localizations.dart';
@@ -12,16 +14,23 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      theme: AppTheme.light,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      locale: AppLocale.startLocale,
-      routerConfig: initRouter,
+    return BlocProvider(
+      create: (_) => ThemeBloc(),
+      child: BlocBuilder<ThemeBloc, ThemeState>(
+        builder: (_, state) {
+          return MaterialApp.router(
+            theme: state.isLightTheme ? AppTheme.light : AppTheme.dark,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            locale: AppLocale.startLocale,
+            routerConfig: initRouter,
+          );
+        },
+      ),
     );
   }
 }

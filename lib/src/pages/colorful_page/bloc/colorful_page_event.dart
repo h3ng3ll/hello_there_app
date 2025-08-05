@@ -11,4 +11,8 @@ class ColorfulPageEvent with _$ColorfulPageEvent {
     // ignore: avoid_unused_parameters
     required EColorMode mode,
   }) = _ChangeMode;
+
+  /// enable/disable auto transition
+  const factory ColorfulPageEvent.toggleColorTransition() =
+      _ToggleColorTransition;
 }

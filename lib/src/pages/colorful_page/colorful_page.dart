@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hello_there_app/src/pages/colorful_page/bloc/colorful_page_bloc.dart';
 import 'package:hello_there_app/src/pages/colorful_page/bloc/e_color_mode.dart';
 import 'package:hello_there_app/src/pages/colorful_page/widgets/build_mode.dart';
+import 'package:hello_there_app/src/pages/colorful_page/widgets/drawer/colorful_page_drawer.dart';
 import 'package:hello_there_app/src/resources/colors/app_color_scheme/app_color_scheme.dart';
 import 'package:hello_there_app/src/resources/text/app_text_theme.dart';
 import 'package:hello_there_app/src/resources/translations/app_localizations.dart';
@@ -62,6 +63,7 @@ class ColorfulPage extends StatelessWidget {
                   appBar: AppBar(
                     backgroundColor: colorScheme.primary,
                   ),
+                  drawer: const ColorfulPageDrawer(),
                   backgroundColor: Colors.transparent,
                   body: Center(
                     child: Text(

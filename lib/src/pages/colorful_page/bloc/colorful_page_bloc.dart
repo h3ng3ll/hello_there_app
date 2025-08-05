@@ -24,6 +24,7 @@ class ColorfulPageBloc extends Bloc<ColorfulPageEvent, ColorfulPageState> {
         ) {
     on<_ChangeColor>(_changeColor);
     on<_ChangeMode>(_changeMode);
+    on<_ToggleColorTransition>(_toggleColorTransition);
   }
 
   void _changeColor(
@@ -33,7 +34,7 @@ class ColorfulPageBloc extends Bloc<ColorfulPageEvent, ColorfulPageState> {
     final colors = state.colors
         .map(
           (e) => e.random,
-    )
+        )
         .toList();
 
     emit(
@@ -42,9 +43,6 @@ class ColorfulPageBloc extends Bloc<ColorfulPageEvent, ColorfulPageState> {
       ),
     );
   }
-
-
-
 
   void _changeMode(
     _ChangeMode event,
@@ -55,6 +53,17 @@ class ColorfulPageBloc extends Bloc<ColorfulPageEvent, ColorfulPageState> {
     emit(
       state.copyWith(
         mode: mode,
+      ),
+    );
+  }
+
+  void _toggleColorTransition(
+    _ToggleColorTransition event,
+    Emitter<ColorfulPageState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        autoTransition: !state.autoTransition,
       ),
     );
   }

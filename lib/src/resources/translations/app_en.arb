@@ -1,5 +1,7 @@
 {
   "@@locale": "en",
-  "hello_there": "Hello There"
-
+  "hello_there": "Hello There",
+  "settings": "Settings",
+  "isLightTheme": "Is Light Theme",
+  "isEnabledColorTransition": "Is Enabled Color Transition \n( for animatedGradient only)"
 }

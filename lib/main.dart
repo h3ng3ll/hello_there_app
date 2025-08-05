@@ -13,7 +13,6 @@ void main() async {
       DeviceOrientation.portraitUp,
     ],
   );
-
   Bloc.observer = AppObserver.instance();
   runApp(
     const MyApp(),

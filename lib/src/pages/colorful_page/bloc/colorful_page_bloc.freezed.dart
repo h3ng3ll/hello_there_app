@@ -53,6 +53,7 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_ChangeColor value)? changeColor,
     TResult Function(_ChangeMode value)? changeMode,
+    TResult Function(_ToggleColorTransition value)? toggleColorTransition,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -61,6 +62,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor(_that);
       case _ChangeMode() when changeMode != null:
         return changeMode(_that);
+      case _ToggleColorTransition() when toggleColorTransition != null:
+        return toggleColorTransition(_that);
       case _:
         return orElse();
     }
@@ -83,6 +86,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult map<TResult extends Object?>({
     required TResult Function(_ChangeColor value) changeColor,
     required TResult Function(_ChangeMode value) changeMode,
+    required TResult Function(_ToggleColorTransition value)
+        toggleColorTransition,
   }) {
     final _that = this;
     switch (_that) {
@@ -90,6 +95,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor(_that);
       case _ChangeMode():
         return changeMode(_that);
+      case _ToggleColorTransition():
+        return toggleColorTransition(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -111,6 +118,7 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_ChangeColor value)? changeColor,
     TResult? Function(_ChangeMode value)? changeMode,
+    TResult? Function(_ToggleColorTransition value)? toggleColorTransition,
   }) {
     final _that = this;
     switch (_that) {
@@ -118,6 +126,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor(_that);
       case _ChangeMode() when changeMode != null:
         return changeMode(_that);
+      case _ToggleColorTransition() when toggleColorTransition != null:
+        return toggleColorTransition(_that);
       case _:
         return null;
     }
@@ -139,6 +149,7 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? changeColor,
     TResult Function(EColorMode mode)? changeMode,
+    TResult Function()? toggleColorTransition,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -147,6 +158,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor();
       case _ChangeMode() when changeMode != null:
         return changeMode(_that.mode);
+      case _ToggleColorTransition() when toggleColorTransition != null:
+        return toggleColorTransition();
       case _:
         return orElse();
     }
@@ -169,6 +182,7 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() changeColor,
     required TResult Function(EColorMode mode) changeMode,
+    required TResult Function() toggleColorTransition,
   }) {
     final _that = this;
     switch (_that) {
@@ -176,6 +190,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor();
       case _ChangeMode():
         return changeMode(_that.mode);
+      case _ToggleColorTransition():
+        return toggleColorTransition();
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -197,6 +213,7 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? changeColor,
     TResult? Function(EColorMode mode)? changeMode,
+    TResult? Function()? toggleColorTransition,
   }) {
     final _that = this;
     switch (_that) {
@@ -204,6 +221,8 @@ extension ColorfulPageEventPatterns on ColorfulPageEvent {
         return changeColor();
       case _ChangeMode() when changeMode != null:
         return changeMode(_that.mode);
+      case _ToggleColorTransition() when toggleColorTransition != null:
+        return toggleColorTransition();
       case _:
         return null;
     }
@@ -235,6 +254,7 @@ class _ChangeColor implements ColorfulPageEvent {
 class _ChangeMode implements ColorfulPageEvent {
   const _ChangeMode({required this.mode});
 
+// ignore: avoid_unused_parameters
   final EColorMode mode;
 
   /// Create a copy of ColorfulPageEvent
@@ -290,6 +310,26 @@ class __$ChangeModeCopyWithImpl<$Res> implements _$ChangeModeCopyWith<$Res> {
           : mode // ignore: cast_nullable_to_non_nullable
               as EColorMode,
     ));
+  }
+}
+
+/// @nodoc
+
+class _ToggleColorTransition implements ColorfulPageEvent {
+  const _ToggleColorTransition();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _ToggleColorTransition);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'ColorfulPageEvent.toggleColorTransition()';
   }
 }
 

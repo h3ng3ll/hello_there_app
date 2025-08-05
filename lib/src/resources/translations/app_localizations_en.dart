@@ -10,4 +10,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hello_there => 'Hello There';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get isLightTheme => 'Is Light Theme';
+
+  @override
+  String get isEnabledColorTransition => 'Is Enabled Color Transition \n( for animatedGradient only)';
 }
